@@ -30,10 +30,6 @@ M.create_nvim_split = function(conf)
         { "mplayer", "-vo", "caca", path },
         {
             env = { CACA_DRIVER='ncurses' },
-            on_stdout = function(job_id, data, event) 
-                vim.api.nvim_buf_set_lines(conf.buffer, 0, -1, false, data)
-                vim.opt_local.modified = false
-            end
         }
     )
 
